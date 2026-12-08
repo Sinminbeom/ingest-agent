@@ -1,6 +1,6 @@
 import pytest
 
-from upload.upload_state import BatchUploadState, FileUploadState, FileUploadStatus
+from upload.upload_state import FileUploadState, FileUploadStatus
 
 
 @pytest.fixture
@@ -46,14 +46,6 @@ class TestFileUploadState:
 
         assert restored == state
 
-    def test_round_trip_keeps_null_identifiers_for_non_sample(self, make_file_state):
-        state = make_file_state(file_kind="NON_SAMPLE")
-
-        restored = FileUploadState.from_dict(state.to_dict())
-
-        assert restored.project_public_id is None
-        assert restored.sample_public_id is None
-
 
 class TestBatchUploadState:
     def test_reset_failed_for_retry_excludes_permanent_by_default(
@@ -70,29 +62,29 @@ class TestBatchUploadState:
         assert retryable.status == FileUploadStatus.PENDING
         assert permanent.status == FileUploadStatus.FAILED
 
-    def test_retrying_a_file_discards_confirmed_meta_json(
+    def test_retrying_a_file_discards_confirmed_meta(
         self, new_multipart_file, make_batch_state
     ):
         failed = new_multipart_file()
         failed.mark_failed("FAIL_UPLOAD_RETRYABLE", "net", retryable=True)
         state = make_batch_state([failed])
-        state.meta_json = {"batch": {"status": "FAILED"}}
+        state.meta = {"files": [{"status": "FAILED"}]}
 
         state.reset_failed_for_retry(include_permanent=False)
 
-        assert state.meta_json is None
+        assert state.meta is None
 
-    def test_meta_json_is_kept_when_nothing_is_retried(
+    def test_meta_is_kept_when_nothing_is_retried(
         self, new_multipart_file, make_batch_state
     ):
         permanent = new_multipart_file()
         permanent.mark_failed("FAIL_UPLOAD", "signature", retryable=False)
         state = make_batch_state([permanent])
-        state.meta_json = {"batch": {"status": "FAILED"}}
+        state.meta = {"files": [{"status": "FAILED"}]}
 
         state.reset_failed_for_retry(include_permanent=False)
 
-        assert state.meta_json == {"batch": {"status": "FAILED"}}
+        assert state.meta == {"files": [{"status": "FAILED"}]}
 
     def test_reset_failed_for_retry_includes_permanent_on_demand(
         self, new_multipart_file, make_batch_state
@@ -104,19 +96,6 @@ class TestBatchUploadState:
         state.reset_failed_for_retry(include_permanent=True)
 
         assert permanent.status == FileUploadStatus.PENDING
-
-    def test_round_trip_keeps_confirmed_meta_json(
-        self, new_multipart_file, make_batch_state
-    ):
-        file = new_multipart_file()
-        file.record_part(1, '"etag1"')
-        state = make_batch_state([file])
-        state.mark_requested()
-        state.meta_json = {"batch": {"status": "SUCCESS"}, "samples": []}
-
-        restored = BatchUploadState.from_dict(state.to_dict())
-
-        assert restored == state
 
     def test_mark_requested_keeps_first_timestamp(self, make_batch_state):
         state = make_batch_state([])

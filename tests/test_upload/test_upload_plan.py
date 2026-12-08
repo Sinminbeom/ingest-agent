@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+import pytest
 
 from upload.upload_plan import UploadFilePlan, UploadMode, UploadPlan
 
@@ -9,11 +9,10 @@ def _api_dict(
     # 서버는 방식에 없는 필드도 null·빈 값으로 내려준다.
     return {
         "expiresAt": expires_at,
-        "metaJsonUrl": "https://s3.test/meta.json?sig",
         "statusToken": token,
         "files": [
             {
-                "detailFilePublicId": "df-1",
+                "batchDetailFilePublicId": "df-1",
                 "key": "tenant_public_id=t/source=s/batch_public_id=b/small.txt",
                 "mode": "SINGLE",
                 "checksumAlgorithm": None,
@@ -28,7 +27,7 @@ def _api_dict(
                 "listPartsUrl": None,
             },
             {
-                "detailFilePublicId": "df-2",
+                "batchDetailFilePublicId": "df-2",
                 "key": "tenant_public_id=t/source=s/batch_public_id=b/big.raw",
                 "mode": "MULTIPART",
                 "checksumAlgorithm": "CRC64NVME",
@@ -74,21 +73,13 @@ class TestUploadPlan:
         assert multipart.part(2).headers == {"x-amz-checksum-crc64nvme": "p2"}
         assert multipart.complete_headers["x-amz-mp-object-size"] == "15"
 
-    def test_is_expired(self):
-        plan = UploadPlan.from_api_dict(_api_dict())
+    def test_experiment_plan_requires_detail_file_id(self):
+        # 임상 때문에 공용 계획의 파일 id가 선택값이 됐다. 실험은 이 id로 계획과 파일을 짝지으므로 입구에서 막는다.
+        data = _api_dict()
+        del data["files"][0]["batchDetailFilePublicId"]
 
-        assert not plan.is_expired()
-
-        now = datetime(2099, 1, 1, 0, 0, 1, tzinfo=timezone.utc)
-        assert plan.is_expired(now=now)
-
-    def test_is_expired_with_offset_format(self):
-        expires = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
-        plan = UploadPlan(
-            expires_at=expires, meta_json_url="u", status_token="t", files=[]
-        )
-
-        assert plan.is_expired()
+        with pytest.raises(ValueError):
+            UploadPlan.from_api_dict(data)
 
 
 class TestUploadPlanMerge:

@@ -4,11 +4,8 @@ import xml.etree.ElementTree as ET
 
 
 class MultipartXml:
-    """S3 멀티파트 XML 페이로드 조립·해석.
-
-    boto3 고수준 API를 쓰지 않으므로 SDK가 감춰주던 XML을 직접 다룬다.
-    S3 응답의 네임스페이스 유무가 일정하지 않아 로컬 이름으로만 매칭한다.
-    """
+    # boto3 고수준 API를 쓰지 않으므로 SDK가 감춰주던 XML을 직접 다룬다.
+    # S3 응답의 네임스페이스 유무가 일정하지 않아 로컬 이름으로만 매칭한다.
 
     S3_XMLNS = "http://s3.amazonaws.com/doc/2006-03-01/"
 
@@ -18,10 +15,7 @@ class MultipartXml:
 
     @classmethod
     def build_complete(cls, completed_etags: dict[int, str]) -> bytes:
-        """CompleteMultipartUpload 요청 바디.
-
-        모든 파트의 번호와 ETag가 빠짐없이, 파트 번호 오름차순으로 들어가야 한다.
-        """
+        # 모든 파트의 번호와 ETag가 빠짐없이, 파트 번호 오름차순으로 들어가야 한다.
         root = ET.Element("CompleteMultipartUpload", xmlns=cls.S3_XMLNS)
         for part_number in sorted(completed_etags):
             part = ET.SubElement(root, "Part")
@@ -31,7 +25,6 @@ class MultipartXml:
 
     @classmethod
     def parse_list_parts(cls, xml_body: bytes | str) -> dict[int, str]:
-        """ListParts 응답에서 partNumber -> ETag 매핑을 뽑는다."""
         root = ET.fromstring(xml_body)
         etags: dict[int, str] = {}
         for element in root.iter():
@@ -51,11 +44,7 @@ class MultipartXml:
 
     @classmethod
     def parse_error_code(cls, xml_body: bytes | str) -> str | None:
-        """바디가 S3 <Error>면 Code를 반환, 아니면 None.
-
-        CompleteMultipartUpload는 HTTP 200으로도 <Error>를 내려줄 수 있어
-        상태코드만으로 성공 판정을 할 수 없다.
-        """
+        # CompleteMultipartUpload는 HTTP 200으로도 <Error>를 내려줄 수 있어 상태 코드만으로 성공을 판정할 수 없다.
         if not xml_body:
             return None
         try:

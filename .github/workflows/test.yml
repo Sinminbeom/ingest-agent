@@ -1,0 +1,50 @@
+name: test
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # 규칙은 pyproject.toml의 [tool.ruff]·[tool.pyright]와 src 계층 폴더의 ruff.toml에 있다. 도구 버전은 uv.lock을 따른다.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      # pyright가 의존성 타입을 읽도록 .venv를 만든다.
+      - name: Install dependencies (incl. dev)
+        run: uv sync --frozen
+
+      - name: Ruff check
+        run: uv run --no-sync ruff check .
+
+      - name: Ruff format
+        run: uv run --no-sync ruff format --check .
+
+      - name: Pyright
+        run: uv run --no-sync pyright
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies (incl. dev)
+        run: uv sync --frozen
+
+      - name: Test
+        run: uv run --no-sync pytest

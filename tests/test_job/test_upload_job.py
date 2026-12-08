@@ -2,12 +2,12 @@ import pytest
 
 from job.upload_job import UploadJob
 from job_container.batch_container import BatchContainer
-from meta.sample import File
 from upload.presigned_uploader import PresignedUploader
 from upload.upload_errors import (
     ChecksumMismatchError,
     PermanentUploadError,
     RetryableUploadError,
+    UploadError,
 )
 from upload.upload_state import FileUploadStatus
 from upload.upload_state_store import UploadStateStore
@@ -26,10 +26,9 @@ class StubUploader(PresignedUploader):
 
 def _container(state) -> BatchContainer:
     # 업로드 시작 흐름과 같이 배치의 모든 파일을 먼저 등록한다.
-    batch = BatchContainer(state.batch_public_id, state.tenant_public_id)
+    batch = BatchContainer(state.batch_public_id)
     for file in state.files:
         batch.add_marker(file.detail_file_public_id)
-        batch.add_file(file)
     return batch
 
 
@@ -50,58 +49,56 @@ def env(tmp_path, make_file_state, make_batch_state):
     state = make_batch_state([file])
     container = _container(state)
     store = UploadStateStore(str(tmp_path))
-    return state, file, container, store, container.file(file.detail_file_public_id)
+    return state, file, container, store
 
 
 class TestUploadJobExecute:
     def test_success_marks_uploaded_and_persists(self, env):
-        state, file, container, store, meta_file = env
+        state, file, container, store = env
         uploader = StubUploader()
 
         _job(uploader, store, container, state, file).execute()
 
         assert uploader.calls == 1
         assert file.status == FileUploadStatus.UPLOADED
+        assert file.detected_at is not None and file.uploaded_at is not None
         persisted = store.load(state.batch_public_id)
         assert persisted is not None
         assert persisted.files[0].status == FileUploadStatus.UPLOADED
-        assert meta_file.status == File.E_FILE_STATUS.SUCCESS
-        assert meta_file.timestamps.uploaded_at == file.uploaded_at
 
     def test_retryable_failure_is_marked_retryable(self, env):
-        state, file, container, store, meta_file = env
+        state, file, container, store = env
         uploader = StubUploader(error=RetryableUploadError("network down"))
 
         _job(uploader, store, container, state, file).execute()
 
         assert file.status == FileUploadStatus.FAILED
         assert file.fail_retryable is True
-        assert file.fail_code == UploadJob.FAIL_UPLOAD_RETRYABLE
-        assert meta_file.status == File.E_FILE_STATUS.FAIL
-        assert meta_file.timestamps.uploaded_at is None
+        assert file.fail_code == RetryableUploadError.CODE
+        assert file.fail_msg == "network down"
+        assert file.uploaded_at is None
 
     def test_permanent_failure_is_marked_permanent(self, env):
-        state, file, container, store, _ = env
+        state, file, container, store = env
         uploader = StubUploader(error=PermanentUploadError("signature mismatch"))
 
         _job(uploader, store, container, state, file).execute()
 
         assert file.status == FileUploadStatus.FAILED
         assert file.fail_retryable is False
-        assert file.fail_code == UploadJob.FAIL_UPLOAD
+        assert file.fail_code == UploadError.CODE
 
     def test_checksum_mismatch_has_its_own_code(self, env):
-        state, file, container, store, meta_file = env
+        state, file, container, store = env
         uploader = StubUploader(error=ChecksumMismatchError("BadDigest"))
 
         _job(uploader, store, container, state, file).execute()
 
-        assert file.fail_code == UploadJob.CHECKSUM_MISMATCH
-        assert meta_file.diagnostics.error is not None
-        assert meta_file.diagnostics.error.code == UploadJob.CHECKSUM_MISMATCH
+        assert file.fail_code == ChecksumMismatchError.CODE
+        assert file.fail_at is not None
 
     def test_expired_plan_fails_before_upload(self, env, make_batch_state):
-        _, file, container, store, _ = env
+        _, file, container, store = env
         state = make_batch_state([file], expires_at="2000-01-01T00:00:00Z")
         uploader = StubUploader()
 

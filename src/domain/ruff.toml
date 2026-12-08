@@ -1,0 +1,15 @@
+extend = "../../pyproject.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"api".msg = "계층 방향 위반: domain → api"
+"app".msg = "계층 방향 위반: domain → app"
+"http_contract".msg = "계층 방향 위반: domain → http_contract"
+"job".msg = "계층 방향 위반: domain → job"
+"job_container".msg = "계층 방향 위반: domain → job_container"
+"meta".msg = "계층 방향 위반: domain → meta"
+"schemas".msg = "계층 방향 위반: domain → schemas"
+"security".msg = "계층 방향 위반: domain → security"
+"fastapi".msg = "계층 방향 위반: domain → fastapi"
+"starlette".msg = "계층 방향 위반: domain → starlette"
+"httpx".msg = "계층 방향 위반: domain → httpx"
+"jose".msg = "계층 방향 위반: domain → jose"

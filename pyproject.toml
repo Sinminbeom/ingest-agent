@@ -2,13 +2,13 @@
 name = "ingest-agent"
 version = "0.4.7"
 description = "Add your description here"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
-    "boto3[crt]>=1.35.0",
+    "awscrt>=0.29.2",
     "fastapi>=0.124.0",
     "httpx>=0.28.1",
+    "olefile>=0.47,<0.48",
     "python-library",
-    "psycopg[binary]>=3.0.0",
     "pydantic>=2.0.0",
     "python-jose[cryptography]>=3.5.0",
     "uvicorn>=0.38.0",
@@ -16,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "jsonschema>=4.26.0",
     "pre-commit>=4.5.0",
     "pyright>=1.1.407",
     "pytest>=9.0.2",
@@ -32,9 +33,33 @@ python-library = { path = "libs/python_library-3.0.0-py3-none-any.whl" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+src = [".", "src", "tests"]
+# .github은 검사하지 않는다. 파일 경로를 직접 넘겨도 빠지게 force-exclude를 켠다.
+extend-exclude = [".github"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "C4", "PIE", "SIM", "RUF", "N", "ANN", "PGH003", "PGH004", "BLE001", "ARG", "ASYNC", "TID251"]
+ignore = ["E501", "N818", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"!src/**" = ["ANN", "ARG"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header", "fastapi.File", "fastapi.Form", "fastapi.Security", "fastapi.Cookie"]
+
+[tool.ruff.lint.pep8-naming]
+# 테스트 함수 이름은 test_ 뒤에 한글로 쓴다.
+extend-ignore-names = ["test_*"]
 
 [tool.pyright]
-pythonVersion = "3.12"
-typeCheckingMode = "basic"
-executionEnvironments = [{ root = "src" }]
+venvPath = "."
+venv = ".venv"
+reportUnnecessaryTypeIgnoreComment = "error"
+executionEnvironments = [
+    { root = "src" },
+    { root = "tests", extraPaths = ["src", "."] },
+]

@@ -9,7 +9,7 @@
 uv sync
 ```
 
-oncx-core는 `libs/` 디렉토리의 로컬 wheel로 관리된다 (`libs/oncx_core-*.whl`).
+python-library는 `libs/` 디렉토리의 로컬 wheel로 관리된다 (`libs/python_library-*.whl`).
 
 ## 환경 변수
 
@@ -35,24 +35,20 @@ taskkill /F /PID <PID>
 
 ## API
 
-`POST /api/v1/ingest/batch/{batch_public_id}`
+모든 요청은 사용자 토큰(`Authorization: Bearer`)과 `X-Tenant-Id` 헤더가 필요하다.
 
-요청 body에 STS 임시 자격증명을 포함해야 한다.
+| 엔드포인트 | 용도 |
+|---|---|
+| `POST /ingest-agent/v1/batches/{batchPublicId}/uploads` | 실험 배치 업로드 시작. 202 뒤 백그라운드에서 체크섬·업로드·결과 보고 |
+| `POST /ingest-agent/v1/clinical-ingest-batches` | 임상 파일 업로드 시작. 파일 검사·체크섬·배치 생성까지 끝내고 202, 업로드·결과 보고는 백그라운드 |
 
-```json
-{
-  "sts": {
-    "access_key": "...",
-    "secret_key": "...",
-    "session_token": "..."
-  }
-}
-```
+요청·응답 칸과 엔드포인트마다 낼 수 있는 오류 code는 OAS 스냅숏 `docs/openapi.json`이 정본이다.
 
-## 배포 전 체크
+## 검사 명령
 
 ```bash
-uv run ruff format .         # 포맷팅
-uv run ruff check . --fix    # 린팅 및 자동 수정
-uv run pyright               # 타입 체킹
+uv run ruff check . --fix
+uv run ruff format .
+uv run pyright
+uv run pytest
 ```

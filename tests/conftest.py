@@ -3,9 +3,11 @@ from __future__ import annotations
 import os
 
 import pytest
+from python_library.logger.access_logger import AccessLogger
 from python_library.logger.app_logger import AppLogger
 
 from config.project_config import ProjectConfig
+from http_contract.request_logging import install_trace_id_filter
 from upload.upload_plan import UploadFilePlan, UploadMode, UploadPartPlan
 from upload.upload_state import BatchUploadState, FileUploadState
 
@@ -14,12 +16,12 @@ ProjectConfig.set_config("./conf/application.conf")
 # 로그 폴더는 설치 프로그램·Docker 이미지가 미리 만든다. 빈 checkout(CI)에서도 같게 맞춘다.
 os.makedirs("./logs", exist_ok=True)
 AppLogger.set_config("./conf/logging.conf", "ingest-agent")
+AccessLogger.set_config("./conf/logging.conf", "access")
+install_trace_id_filter("ingest-agent")
 
 
 TENANT = "11111111-1111-4111-8111-111111111111"
 BATCH = "22222222-2222-4222-8222-222222222222"
-PROJECT = "33333333-3333-4333-8333-333333333333"
-SAMPLE = "44444444-4444-4444-8444-444444444444"
 SHA256 = "n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg="
 
 
@@ -71,18 +73,17 @@ def _file_state(
     plan: UploadFilePlan | None = None,
     src_path: str = "/data/S-001.raw",
     size_bytes: int = 10,
-    file_kind: str = "SAMPLE",
 ) -> FileUploadState:
     plan = plan or _single_plan()
-    sample = file_kind == "SAMPLE"
+    file_name = src_path.rsplit("/", 1)[-1]
     return FileUploadState(
         plan=plan,
         src_path=src_path,
         size_bytes=size_bytes,
         sha256=SHA256,
-        file_kind=file_kind,
-        project_public_id=PROJECT if sample else None,
-        sample_public_id=SAMPLE if sample else None,
+        file_name=file_name,
+        file_ext=file_name.rpartition(".")[2].lower(),
+        source_last_modified_at="2026-09-20T01:02:03.456Z",
         dst_url=f"s3://bucket/{plan.key}",
     )
 
@@ -98,7 +99,6 @@ def _batch_state(
         batch_public_id=batch_public_id,
         seq_id=seq_id,
         expires_at=expires_at,
-        meta_json_url="https://s3.test/meta.json?X-Amz-Signature=secret",
         status_token="status-token",
         files=files,
     )

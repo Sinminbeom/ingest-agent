@@ -1,0 +1,1946 @@
+{
+  "components": {
+    "schemas": {
+      "ApiResponse_BatchUploadStartResponse_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BatchUploadStartResponse"
+          },
+          "status": {
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "data"
+        ],
+        "title": "ApiResponse[BatchUploadStartResponse]",
+        "type": "object"
+      },
+      "ApiResponse_ClinicalUploadStartResponse_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ClinicalUploadStartResponse"
+          },
+          "status": {
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "data"
+        ],
+        "title": "ApiResponse[ClinicalUploadStartResponse]",
+        "type": "object"
+      },
+      "ApiServerBadResponseError": {
+        "description": "서버 응답을 알아볼 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "API_SERVER_BAD_RESPONSE",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "서버 응답을 알아볼 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 502,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "API_SERVER_BAD_RESPONSE 오류",
+        "type": "object"
+      },
+      "AuthenticationRequiredError": {
+        "description": "로그인이 필요합니다.",
+        "properties": {
+          "code": {
+            "const": "AUTHENTICATION_REQUIRED",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "로그인이 필요합니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 401,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "AUTHENTICATION_REQUIRED 오류",
+        "type": "object"
+      },
+      "BatchNotFoundError": {
+        "description": "배치를 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "BATCH_NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "배치를 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "BATCH_NOT_FOUND 오류",
+        "type": "object"
+      },
+      "BatchStatusTransitionNotAllowedError": {
+        "description": "지금 배치 상태에서는 보고한 상태로 바꿀 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "BATCH_STATUS_TRANSITION_NOT_ALLOWED",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "지금 배치 상태에서는 보고한 상태로 바꿀 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "BATCH_STATUS_TRANSITION_NOT_ALLOWED 오류",
+        "type": "object"
+      },
+      "BatchUploadInProgressError": {
+        "description": "이 PC에서 그 배치의 업로드가 이미 진행 중입니다.",
+        "properties": {
+          "code": {
+            "const": "BATCH_UPLOAD_IN_PROGRESS",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "이 PC에서 그 배치의 업로드가 이미 진행 중입니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "BATCH_UPLOAD_IN_PROGRESS 오류",
+        "type": "object"
+      },
+      "BatchUploadStartResponse": {
+        "description": "업로드를 시작한 실험 배치.",
+        "properties": {
+          "batchPublicId": {
+            "format": "uuid",
+            "title": "Batchpublicid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batchPublicId"
+        ],
+        "title": "BatchUploadStartResponse",
+        "type": "object"
+      },
+      "ClinicalContractConfigNotFoundError": {
+        "description": "고른 계약 버전의 처리 설정을 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "CLINICAL_CONTRACT_CONFIG_NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "고른 계약 버전의 처리 설정을 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "CLINICAL_CONTRACT_CONFIG_NOT_FOUND 오류",
+        "type": "object"
+      },
+      "ClinicalIngestBatchDuplicateError": {
+        "description": "같은 배치 ID가 다른 내용으로 이미 있습니다.",
+        "properties": {
+          "code": {
+            "const": "CLINICAL_INGEST_BATCH_DUPLICATE",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "같은 배치 ID가 다른 내용으로 이미 있습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "CLINICAL_INGEST_BATCH_DUPLICATE 오류",
+        "type": "object"
+      },
+      "ClinicalIngestBatchUploadFinishedError": {
+        "description": "업로드가 이미 끝난 배치입니다.",
+        "properties": {
+          "code": {
+            "const": "CLINICAL_INGEST_BATCH_UPLOAD_FINISHED",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "업로드가 이미 끝난 배치입니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "CLINICAL_INGEST_BATCH_UPLOAD_FINISHED 오류",
+        "type": "object"
+      },
+      "ClinicalUploadInProgressError": {
+        "description": "같은 파일의 업로드나 결과 보고가 아직 끝나지 않았습니다.",
+        "properties": {
+          "code": {
+            "const": "CLINICAL_UPLOAD_IN_PROGRESS",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "같은 파일의 업로드나 결과 보고가 아직 끝나지 않았습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "CLINICAL_UPLOAD_IN_PROGRESS 오류",
+        "type": "object"
+      },
+      "ClinicalUploadStartRequest": {
+        "description": "임상 업로드 시작 요청.",
+        "properties": {
+          "contractKey": {
+            "examples": [
+              "omop-visit-v1"
+            ],
+            "minLength": 1,
+            "title": "Contractkey",
+            "type": "string"
+          },
+          "contractVersion": {
+            "examples": [
+              3
+            ],
+            "minimum": 1.0,
+            "title": "Contractversion",
+            "type": "integer"
+          },
+          "filePath": {
+            "description": "이 PC에 있는 올릴 파일의 절대 경로",
+            "examples": [
+              "C:\\Users\\kim\\visit_2026Q3.xlsx"
+            ],
+            "minLength": 1,
+            "title": "Filepath",
+            "type": "string"
+          },
+          "hospitalPublicId": {
+            "format": "uuid",
+            "title": "Hospitalpublicid",
+            "type": "string"
+          },
+          "projectPublicId": {
+            "format": "uuid",
+            "title": "Projectpublicid",
+            "type": "string"
+          },
+          "sourceLastModifiedAt": {
+            "description": "원본 파일의 마지막 수정 시각. 시간대 필수",
+            "examples": [
+              "2026-09-21T04:36:00.000Z"
+            ],
+            "format": "date-time",
+            "title": "Sourcelastmodifiedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hospitalPublicId",
+          "projectPublicId",
+          "contractKey",
+          "contractVersion",
+          "filePath",
+          "sourceLastModifiedAt"
+        ],
+        "title": "ClinicalUploadStartRequest",
+        "type": "object"
+      },
+      "ClinicalUploadStartResponse": {
+        "description": "만들고 업로드를 시작한 임상 수집 배치.",
+        "properties": {
+          "clinicalIngestBatchPublicId": {
+            "format": "uuid",
+            "title": "Clinicalingestbatchpublicid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clinicalIngestBatchPublicId"
+        ],
+        "title": "ClinicalUploadStartResponse",
+        "type": "object"
+      },
+      "ExpiredTokenError": {
+        "description": "인증 토큰이 만료되었습니다.",
+        "properties": {
+          "code": {
+            "const": "EXPIRED_TOKEN",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "인증 토큰이 만료되었습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 401,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "EXPIRED_TOKEN 오류",
+        "type": "object"
+      },
+      "FieldError": {
+        "properties": {
+          "field": {
+            "description": "틀린 칸. 본문·쿼리·경로는 칸 이름을 `.`으로 이은 경로(`items.0.sampleName`), 헤더는 헤더 이름. 본문 전체를 읽을 수 없으면 빈 문자열",
+            "examples": [
+              "items.0.sampleName"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "reason": {
+            "description": "틀린 이유 식별자. pydantic 오류 종류(`missing`, `uuid_parsing` 등) 또는 서버 규칙 식별자(`duplicate_item` 등)",
+            "examples": [
+              "missing"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "reason"
+        ],
+        "title": "FieldError",
+        "type": "object"
+      },
+      "ForbiddenError": {
+        "description": "이 작업을 할 권한이 없습니다.",
+        "properties": {
+          "code": {
+            "const": "FORBIDDEN",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "이 작업을 할 권한이 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 403,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "FORBIDDEN 오류",
+        "type": "object"
+      },
+      "HospitalNotFoundError": {
+        "description": "병원을 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "HOSPITAL_NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "병원을 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "HOSPITAL_NOT_FOUND 오류",
+        "type": "object"
+      },
+      "InternalErrorError": {
+        "description": "서버 내부 오류가 발생했습니다.",
+        "properties": {
+          "code": {
+            "const": "INTERNAL_ERROR",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "서버 내부 오류가 발생했습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 500,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "INTERNAL_ERROR 오류",
+        "type": "object"
+      },
+      "InvalidRequestDetails": {
+        "properties": {
+          "fieldErrors": {
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            },
+            "title": "Fielderrors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "fieldErrors"
+        ],
+        "title": "InvalidRequestDetails",
+        "type": "object"
+      },
+      "InvalidRequestError": {
+        "description": "요청 형식이 올바르지 않습니다.",
+        "properties": {
+          "code": {
+            "const": "INVALID_REQUEST",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/InvalidRequestDetails"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "요청 형식이 올바르지 않습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 400,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "INVALID_REQUEST 오류",
+        "type": "object"
+      },
+      "InvalidTokenError": {
+        "description": "유효하지 않은 인증 토큰입니다.",
+        "properties": {
+          "code": {
+            "const": "INVALID_TOKEN",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "유효하지 않은 인증 토큰입니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 401,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "INVALID_TOKEN 오류",
+        "type": "object"
+      },
+      "LocalFileNotFoundError": {
+        "description": "올릴 파일을 이 PC에서 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "LOCAL_FILE_NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "올릴 파일을 이 PC에서 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "LOCAL_FILE_NOT_FOUND 오류",
+        "type": "object"
+      },
+      "LocalFileUnreadableError": {
+        "description": "파일을 읽을 수 없습니다. 다른 프로그램이 파일을 쓰고 있지 않은지 확인한 뒤 다시 시도하세요.",
+        "properties": {
+          "code": {
+            "const": "LOCAL_FILE_UNREADABLE",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "파일을 읽을 수 없습니다. 다른 프로그램이 파일을 쓰고 있지 않은지 확인한 뒤 다시 시도하세요."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 409,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "LOCAL_FILE_UNREADABLE 오류",
+        "type": "object"
+      },
+      "MethodNotAllowedError": {
+        "description": "이 주소에서 허용하지 않는 요청 방식입니다.",
+        "properties": {
+          "code": {
+            "const": "METHOD_NOT_ALLOWED",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "이 주소에서 허용하지 않는 요청 방식입니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 405,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "METHOD_NOT_ALLOWED 오류",
+        "type": "object"
+      },
+      "NotActiveTenantMemberError": {
+        "description": "이 조직의 활성 구성원만 요청할 수 있습니다.",
+        "properties": {
+          "code": {
+            "const": "NOT_ACTIVE_TENANT_MEMBER",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "이 조직의 활성 구성원만 요청할 수 있습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 403,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "NOT_ACTIVE_TENANT_MEMBER 오류",
+        "type": "object"
+      },
+      "NotFoundError": {
+        "description": "요청한 주소를 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "요청한 주소를 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "NOT_FOUND 오류",
+        "type": "object"
+      },
+      "ProjectNotFoundError": {
+        "description": "프로젝트를 찾을 수 없습니다.",
+        "properties": {
+          "code": {
+            "const": "PROJECT_NOT_FOUND",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "프로젝트를 찾을 수 없습니다."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 404,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "PROJECT_NOT_FOUND 오류",
+        "type": "object"
+      },
+      "ServiceUnavailableError": {
+        "description": "일시적으로 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+        "properties": {
+          "code": {
+            "const": "SERVICE_UNAVAILABLE",
+            "description": "오류 code. 화면 문구는 이 값으로 정한다",
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "type": "null"
+          },
+          "message": {
+            "description": "프론트가 모르는 code를 받았을 때 띄울 수 있는 문장",
+            "examples": [
+              "일시적으로 처리할 수 없습니다. 잠시 후 다시 시도해 주세요."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "const": 503,
+            "description": "HTTP 상태와 같은 값",
+            "title": "Status",
+            "type": "integer"
+          },
+          "timestamp": {
+            "examples": [
+              "2026-10-29T08:36:24.766Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "traceId": {
+            "description": "이 응답을 만든 서버의 요청 ID. X-Trace-Id 헤더와 같다",
+            "examples": [
+              "5c5382bc87df4e1bae0068408fe2575f"
+            ],
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "status",
+          "code",
+          "message",
+          "details",
+          "traceId"
+        ],
+        "title": "SERVICE_UNAVAILABLE 오류",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Ingest Agent",
+    "title": "Ingest Agent",
+    "version": "0.4.7"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/ingest-agent/health": {
+      "get": {
+        "operationId": "check_health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Check Health Ingest Agent Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "INTERNAL_ERROR": "#/components/schemas/InternalErrorError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InternalErrorError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INTERNAL_ERROR"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "SERVICE_UNAVAILABLE": "#/components/schemas/ServiceUnavailableError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ServiceUnavailableError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "SERVICE_UNAVAILABLE"
+          }
+        },
+        "summary": "Check Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/ingest-agent/v1/batches/{batchPublicId}/uploads": {
+      "post": {
+        "description": "배치에 등록한 로컬 파일을 올리는 작업을 시작한다.\n\n(응답 전에 배치를 RUNNING으로 바꾼다. 결과 보고만 남은 배치는 RUNNING으로 되돌리지 않고 남은 보고를 다시 보낸다.\n업로드 결과는 api-server의 배치 상태로 확인한다.)",
+        "operationId": "create_batch_upload",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchPublicId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Batchpublicid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Tenant-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_BatchUploadStartResponse_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "INVALID_REQUEST": "#/components/schemas/InvalidRequestError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InvalidRequestError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INVALID_REQUEST"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "AUTHENTICATION_REQUIRED": "#/components/schemas/AuthenticationRequiredError",
+                      "EXPIRED_TOKEN": "#/components/schemas/ExpiredTokenError",
+                      "INVALID_TOKEN": "#/components/schemas/InvalidTokenError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InvalidTokenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ExpiredTokenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationRequiredError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INVALID_TOKEN, EXPIRED_TOKEN, AUTHENTICATION_REQUIRED"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "FORBIDDEN": "#/components/schemas/ForbiddenError",
+                      "NOT_ACTIVE_TENANT_MEMBER": "#/components/schemas/NotActiveTenantMemberError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ForbiddenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NotActiveTenantMemberError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "FORBIDDEN, NOT_ACTIVE_TENANT_MEMBER"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "BATCH_NOT_FOUND": "#/components/schemas/BatchNotFoundError",
+                      "LOCAL_FILE_NOT_FOUND": "#/components/schemas/LocalFileNotFoundError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/LocalFileNotFoundError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BatchNotFoundError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "LOCAL_FILE_NOT_FOUND, BATCH_NOT_FOUND"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "BATCH_STATUS_TRANSITION_NOT_ALLOWED": "#/components/schemas/BatchStatusTransitionNotAllowedError",
+                      "BATCH_UPLOAD_IN_PROGRESS": "#/components/schemas/BatchUploadInProgressError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/BatchUploadInProgressError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BatchStatusTransitionNotAllowedError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "BATCH_UPLOAD_IN_PROGRESS, BATCH_STATUS_TRANSITION_NOT_ALLOWED"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "INTERNAL_ERROR": "#/components/schemas/InternalErrorError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InternalErrorError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INTERNAL_ERROR"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "API_SERVER_BAD_RESPONSE": "#/components/schemas/ApiServerBadResponseError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiServerBadResponseError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "API_SERVER_BAD_RESPONSE"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "SERVICE_UNAVAILABLE": "#/components/schemas/ServiceUnavailableError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ServiceUnavailableError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "SERVICE_UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "실험 배치 파일 업로드 시작",
+        "tags": [
+          "batches"
+        ]
+      }
+    },
+    "/ingest-agent/v1/clinical-ingest-batches": {
+      "post": {
+        "description": "임상 수집 배치를 만들고 로컬 파일을 올리는 작업을 시작한다.\n\n(파일 검사·체크섬·배치 생성까지 끝낸 뒤 응답해 큰 파일은 수십 초 걸릴 수 있다.\n업로드 결과는 api-server의 배치 상태로 확인한다.)",
+        "operationId": "create_clinical_ingest_batch",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "X-Tenant-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClinicalUploadStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ClinicalUploadStartResponse_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "INVALID_REQUEST": "#/components/schemas/InvalidRequestError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InvalidRequestError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INVALID_REQUEST"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "AUTHENTICATION_REQUIRED": "#/components/schemas/AuthenticationRequiredError",
+                      "EXPIRED_TOKEN": "#/components/schemas/ExpiredTokenError",
+                      "INVALID_TOKEN": "#/components/schemas/InvalidTokenError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InvalidTokenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ExpiredTokenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationRequiredError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INVALID_TOKEN, EXPIRED_TOKEN, AUTHENTICATION_REQUIRED"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "FORBIDDEN": "#/components/schemas/ForbiddenError",
+                      "NOT_ACTIVE_TENANT_MEMBER": "#/components/schemas/NotActiveTenantMemberError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ForbiddenError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NotActiveTenantMemberError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "FORBIDDEN, NOT_ACTIVE_TENANT_MEMBER"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "CLINICAL_CONTRACT_CONFIG_NOT_FOUND": "#/components/schemas/ClinicalContractConfigNotFoundError",
+                      "HOSPITAL_NOT_FOUND": "#/components/schemas/HospitalNotFoundError",
+                      "LOCAL_FILE_NOT_FOUND": "#/components/schemas/LocalFileNotFoundError",
+                      "PROJECT_NOT_FOUND": "#/components/schemas/ProjectNotFoundError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/LocalFileNotFoundError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ProjectNotFoundError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HospitalNotFoundError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ClinicalContractConfigNotFoundError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "LOCAL_FILE_NOT_FOUND, PROJECT_NOT_FOUND, HOSPITAL_NOT_FOUND, CLINICAL_CONTRACT_CONFIG_NOT_FOUND"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "CLINICAL_INGEST_BATCH_DUPLICATE": "#/components/schemas/ClinicalIngestBatchDuplicateError",
+                      "CLINICAL_INGEST_BATCH_UPLOAD_FINISHED": "#/components/schemas/ClinicalIngestBatchUploadFinishedError",
+                      "CLINICAL_UPLOAD_IN_PROGRESS": "#/components/schemas/ClinicalUploadInProgressError",
+                      "LOCAL_FILE_UNREADABLE": "#/components/schemas/LocalFileUnreadableError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ClinicalUploadInProgressError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LocalFileUnreadableError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ClinicalIngestBatchDuplicateError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ClinicalIngestBatchUploadFinishedError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "CLINICAL_UPLOAD_IN_PROGRESS, LOCAL_FILE_UNREADABLE, CLINICAL_INGEST_BATCH_DUPLICATE, CLINICAL_INGEST_BATCH_UPLOAD_FINISHED"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "INTERNAL_ERROR": "#/components/schemas/InternalErrorError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/InternalErrorError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "INTERNAL_ERROR"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "API_SERVER_BAD_RESPONSE": "#/components/schemas/ApiServerBadResponseError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiServerBadResponseError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "API_SERVER_BAD_RESPONSE"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "SERVICE_UNAVAILABLE": "#/components/schemas/ServiceUnavailableError"
+                    },
+                    "propertyName": "code"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ServiceUnavailableError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "SERVICE_UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "임상 파일 업로드 시작",
+        "tags": [
+          "clinical-ingest-batches"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "agent 상태 확인",
+      "name": "health"
+    },
+    {
+      "description": "실험 배치 파일 업로드",
+      "name": "batches"
+    },
+    {
+      "description": "임상 파일 업로드",
+      "name": "clinical-ingest-batches"
+    }
+  ]
+}

@@ -9,7 +9,8 @@
 ;   ingest-agent-service.xml 가 모두 들어있어야 한다 (CI가 준비).
 ;
 ; 동작:
-;   - {app} 에 실행 파일 배치, {app}\conf 에 설정(최초 1회만, 갱신 시 보존)
+;   - {app} 에 실행 파일 배치, {app}\conf 에 설정. application.conf는 최초 1회만 두고 갱신 시 보존,
+;     제품이 관리하는 설정(update.conf·logging.conf·updater_logging.conf)은 갱신마다 덮어씀
 ;   - WinSW 서비스 등록/시작 (부팅 자동시작 + 크래시 재시작)
 ;   - updater.exe 를 1시간 주기 작업 스케줄러로 등록
 ;   - silent 재실행(self-update) 시 서비스 stop -> 교체 -> start
@@ -39,8 +40,12 @@ SolidCompression=yes
 [Files]
 ; PyInstaller onedir 산출물 + WinSW + updater (CI가 dist\ingest-agent 에 모아둠)
 Source: "..\dist\ingest-agent\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
-; 설정 파일: 최초 설치 시에만 배치하고, 업데이트 시 고객 수정본을 보존한다.
-Source: "..\conf\*"; DestDir: "{app}\conf"; Flags: onlyifdoesntexist recursesubdirs
+; 고객이 고칠 수 있는 설정: 최초 설치 시에만 배치하고, 업데이트 시 고객 수정본을 보존한다.
+Source: "..\conf\*"; Excludes: "update.conf,logging.conf,updater_logging.conf"; DestDir: "{app}\conf"; Flags: onlyifdoesntexist recursesubdirs
+; 제품이 관리하는 설정(업데이트 채널·로그 형식): 업데이트마다 덮어써 설치된 PC도 새 값을 받는다.
+Source: "..\conf\update.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\conf\logging.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
+Source: "..\conf\updater_logging.conf"; DestDir: "{app}\conf"; Flags: ignoreversion
 
 [Dirs]
 Name: "{app}\logs"

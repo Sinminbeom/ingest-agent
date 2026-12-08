@@ -1,20 +1,15 @@
-from enum import Enum
+from http_contract.api_error_code import ApiErrorCode
 
 
-class ErrorCode(Enum):
-    INVALID_PARAMETER = (400, "I000", "유효하지 않은 데이터입니다")
-    INVALID_TOKEN = (401, "A001", "유효하지 않은 인증 토큰입니다.")
-    EXPIRED_TOKEN = (401, "A002", "인증 토큰이 만료되었습니다.")
-    PROJECT_ACCESS_DENIED = (
-        403,
-        "P001",
-        "접근 권한이 없는 프로젝트의 파일이 있어 업로드할 수 없습니다. 프로젝트 권한을 확인해 주세요.",
+class ErrorCode(ApiErrorCode):
+    BATCH_UPLOAD_IN_PROGRESS = (409, "이 PC에서 그 배치의 업로드가 이미 진행 중입니다.")
+    CLINICAL_UPLOAD_IN_PROGRESS = (
+        409,
+        "같은 파일의 업로드나 결과 보고가 아직 끝나지 않았습니다.",
     )
-    NOT_FOUND = (404, "R001", "리소스를 찾을 수 없습니다.")
-    BATCH_ALREADY_RUNNING = (409, "B001", "이미 업로드가 진행 중인 배치입니다.")
-    FILE_NOT_FOUND = (404, "F001", "업로드할 파일을 찾을 수 없습니다.")
-
-    def __init__(self, status: int, code: str, message: str) -> None:
-        self.status: int = status
-        self.code: str = code
-        self.message: str = message
+    LOCAL_FILE_NOT_FOUND = (404, "올릴 파일을 이 PC에서 찾을 수 없습니다.")
+    LOCAL_FILE_UNREADABLE = (
+        409,
+        "파일을 읽을 수 없습니다. 다른 프로그램이 파일을 쓰고 있지 않은지 확인한 뒤 다시 시도하세요.",
+    )
+    API_SERVER_BAD_RESPONSE = (502, "서버 응답을 알아볼 수 없습니다.")
