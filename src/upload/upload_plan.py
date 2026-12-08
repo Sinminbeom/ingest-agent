@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import StrEnum
 from typing import Any
+
+from utils.time_util import TimeUtil
 
 
 class UploadMode(StrEnum):
@@ -37,9 +39,10 @@ class UploadPartPlan:
 @dataclass(frozen=True)
 class UploadFilePlan:
     # headers·parts[].headers·complete_headers의 체크섬은 재개할 때도 그대로 기대값으로 쓴다.
-    detail_file_public_id: str
+    # 임상 계획은 파일이 하나라 detail_file_public_id가 없다.
     key: str
     mode: UploadMode
+    detail_file_public_id: str | None = None
     checksum_algorithm: str | None = None
     url: str | None = None
     headers: dict[str, str] = field(default_factory=dict)
@@ -80,11 +83,21 @@ class UploadFilePlan:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> UploadFilePlan:
+        return cls._of(data, data.get("detailFilePublicId"))
+
+    @classmethod
+    def from_api_dict(cls, data: dict[str, Any]) -> UploadFilePlan:
+        return cls._of(data, data.get("batchDetailFilePublicId"))
+
+    @classmethod
+    def _of(
+        cls, data: dict[str, Any], detail_file_public_id: str | None
+    ) -> UploadFilePlan:
         # 서버는 방식에 없는 필드도 null·빈 값으로 내려준다.
         return cls(
-            detail_file_public_id=str(data["detailFilePublicId"]),
             key=str(data["key"]),
             mode=UploadMode(data["mode"]),
+            detail_file_public_id=detail_file_public_id,
             checksum_algorithm=data.get("checksumAlgorithm"),
             url=data.get("url"),
             headers=dict(data.get("headers") or {}),
@@ -100,32 +113,24 @@ class UploadFilePlan:
 
 @dataclass(frozen=True)
 class UploadPlan:
-    """api-server upload-plan 응답 (camelCase envelope 언래핑 후).
-
-    meta_json_url·status_token은 업로드가 사용자 토큰
-    수명(1시간)을 넘겨도 meta.json 업로드와 완료 상태 보고를 완주하기 위해
-    플랜 발급 시점에 함께 받는다.
-    """
+    # status_token은 업로드가 사용자 토큰 수명(1시간)을 넘겨도 완료 보고를 마칠 수 있게 계획과 함께 받는다.
 
     expires_at: str
-    meta_json_url: str
     status_token: str
     files: list[UploadFilePlan]
 
-    def is_expired(self, now: datetime | None = None) -> bool:
-        now = now or datetime.now(timezone.utc)
-        return now >= self._expires_datetime()
-
     def _expires_datetime(self) -> datetime:
-        return datetime.fromisoformat(self.expires_at.replace("Z", "+00:00"))
+        return TimeUtil.datetime_of(self.expires_at)
 
     @classmethod
     def from_api_dict(cls, data: dict[str, Any]) -> UploadPlan:
+        # 실험 계획은 파일마다 batchDetailFilePublicId가 있어야 한다. 공용 from_api_dict는 이 값을 선택으로 읽으므로 실험 입구에서 확인한다.
+        if any(not f.get("batchDetailFilePublicId") for f in data["files"]):
+            raise ValueError("Upload plan file without batchDetailFilePublicId")
         return cls(
-            expires_at=str(data["expiresAt"]),
-            meta_json_url=str(data["metaJsonUrl"]),
+            expires_at=TimeUtil.checked(str(data["expiresAt"])),
             status_token=str(data["statusToken"]),
-            files=[UploadFilePlan.from_dict(f) for f in data["files"]],
+            files=[UploadFilePlan.from_api_dict(f) for f in data["files"]],
         )
 
     @classmethod
@@ -136,7 +141,6 @@ class UploadPlan:
         earliest = min(plans, key=lambda p: p._expires_datetime())
         return cls(
             expires_at=earliest.expires_at,
-            meta_json_url=earliest.meta_json_url,
             status_token=earliest.status_token,
             files=[f for p in plans for f in p.files],
         )

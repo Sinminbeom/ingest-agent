@@ -1,9 +1,7 @@
 from abc import ABC, abstractmethod
 
-from schemas.auth.jwt_claims_request import JwtClaimsRequest
-
 
 class IJwtService(ABC):
     @abstractmethod
-    def verify_access(self, token: str) -> JwtClaimsRequest:
+    def verify_access(self, token: str) -> None:
         raise NotImplementedError

@@ -356,20 +356,3 @@ class TestRetryClassification:
 
         assert len(attempts) == 2
         assert state.completed_etags[3] == '"etag"'
-
-
-class TestPutBytes:
-    def test_sends_content_type(self):
-        received = {}
-
-        def handler(request: httpx.Request) -> httpx.Response:
-            received["content_type"] = request.headers.get("Content-Type")
-            received["body"] = request.read()
-            return httpx.Response(200)
-
-        _uploader(handler).put_bytes(
-            "https://s3.test/meta.json", b'{"a": 1}', "application/json"
-        )
-
-        assert received["content_type"] == "application/json"
-        assert received["body"] == b'{"a": 1}'

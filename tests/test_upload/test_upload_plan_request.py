@@ -1,17 +1,16 @@
 import pytest
 
 from upload.file_checksum import FileChecksums
-from upload.upload_plan_request import (
-    DEFAULT_PART_SIZE,
-    MAX_FILES_PER_REQUEST,
-    MAX_OBJECT_SIZE,
-    MAX_PART_SIZE,
-    MAX_URLS_PER_REQUEST,
-    MULTIPART_THRESHOLD,
-    UploadPlanFileRequest,
-    part_size_for,
-    split_requests,
-)
+from upload.upload_plan_request import UploadPlanFileRequest, UploadPlanRequestUtil
+
+DEFAULT_PART_SIZE = UploadPlanRequestUtil.DEFAULT_PART_SIZE
+MAX_FILES_PER_REQUEST = UploadPlanRequestUtil.MAX_FILES_PER_REQUEST
+MAX_OBJECT_SIZE = UploadPlanRequestUtil.MAX_OBJECT_SIZE
+MAX_PART_SIZE = UploadPlanRequestUtil.MAX_PART_SIZE
+MAX_URLS_PER_REQUEST = UploadPlanRequestUtil.MAX_URLS_PER_REQUEST
+MULTIPART_THRESHOLD = UploadPlanRequestUtil.MULTIPART_THRESHOLD
+part_size_for = UploadPlanRequestUtil.part_size_for
+split_requests = UploadPlanRequestUtil.split_requests
 
 MiB = 1024 * 1024
 
@@ -62,7 +61,7 @@ class TestRequestBody:
     def test_single_sends_no_multipart_keys(self):
         # 방식에 없는 키는 null로도 보내면 서버가 거절한다.
         assert _single().to_api_dict() == {
-            "detailFilePublicId": "df-1",
+            "batchDetailFilePublicId": "df-1",
             "size": 5 * MiB,
             "sha256": "sha",
         }

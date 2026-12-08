@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import time
-from typing import Callable, Iterator
+from collections.abc import Callable, Iterator
 
 import httpx
-
 from python_library.logger.app_logger import AppLogger
 
 from upload.multipart_xml import MultipartXml
@@ -18,15 +17,12 @@ from upload.upload_state import FileUploadState
 
 
 class PresignedUploader:
-    """프리사인드 URL 대상 HTTP PUT 업로더.
-
-    boto3 고수준 API(upload_file)를 쓰지 않으므로 SDK가 해주던 파트 분할·ETag
-    수집·CompleteMultipartUpload 조립·재시도를 직접 수행한다. AWS 자격증명은
-    일절 다루지 않는다 — 서명은 URL에 이미 들어 있다.
-
-    파트 전송은 파일 내에서 순차다. 기존 정책(UploadOptions.max_concurrency=1)과
-    동일하며, 병렬성은 파일 단위(JobWorkerThread 수)로 유지된다.
-    """
+    # boto3 고수준 API(upload_file)를 쓰지 않으므로 SDK가 해주던 파트 분할·ETag
+    # 수집·CompleteMultipartUpload 조립·재시도를 직접 수행한다. AWS 자격증명은
+    # 일절 다루지 않는다 — 서명은 URL에 이미 들어 있다.
+    #
+    # 파트 전송은 파일 내에서 순차다. 기존 정책(UploadOptions.max_concurrency=1)과
+    # 동일하며, 병렬성은 파일 단위(JobWorkerThread 수)로 유지된다.
 
     MAX_ATTEMPTS = 5
     BACKOFF_BASE_SECONDS = 1.0
@@ -64,17 +60,8 @@ class PresignedUploader:
         else:
             self._upload_multipart(file_state, save_progress, resume)
 
-    def put_bytes(self, url: str, data: bytes, content_type: str) -> None:
-        """작은 페이로드(meta.json 등)를 프리사인드 URL로 PUT한다."""
-        self._send_with_retry(
-            lambda: self._client.put(
-                url, content=data, headers={"Content-Type": content_type}
-            ),
-            operation="PutBytes",
-        )
-
     def list_parts(self, list_parts_url: str) -> dict[int, str]:
-        """S3가 실제 보관한 파트 번호 -> ETag. 응답 유실 파트의 ETag 회수용."""
+        # 응답을 잃은 파트의 ETag를 S3가 실제 보관한 값에서 회수한다.
         response = self._send_with_retry(
             lambda: self._client.get(list_parts_url),
             operation="ListParts",
@@ -112,9 +99,12 @@ class PresignedUploader:
         if plan.part_size is None or not plan.parts or not plan.complete_url:
             raise PermanentUploadError("MULTIPART plan is incomplete")
 
-        if resume and plan.list_parts_url:
-            if self._merge_remote_parts(file_state, save_progress):
-                return
+        if (
+            resume
+            and plan.list_parts_url
+            and self._merge_remote_parts(file_state, save_progress)
+        ):
+            return
 
         for part_number in file_state.pending_part_numbers():
             etag = self._put_part(file_state, part_number)
@@ -126,13 +116,12 @@ class PresignedUploader:
     def _merge_remote_parts(
         self, file_state: FileUploadState, save_progress: Callable[[], None]
     ) -> bool:
-        """ListParts를 로컬 기록에 병합한다. 이미 complete된 업로드면 True.
-
-        complete 성공 직후 상태 저장 전에 죽은 경우 uploadId가 사라져
-        NoSuchUpload가 난다. agent는 abort를 호출하지 않고 lifecycle 정리(7일)는
-        플랜 만료와 같은 창이므로, 로컬 기록상 전 파트가 완료된 NoSuchUpload는
-        complete 완료로 판정한다.
-        """
+        # 이미 complete된 업로드면 True를 돌려준다.
+        #
+        # complete 성공 직후 상태 저장 전에 죽은 경우 uploadId가 사라져
+        # NoSuchUpload가 난다. agent는 abort를 호출하지 않고 lifecycle 정리(7일)는
+        # 플랜 만료와 같은 창이므로, 로컬 기록상 전 파트가 완료된 NoSuchUpload는
+        # complete 완료로 판정한다.
         try:
             listed = self.list_parts(file_state.plan.list_parts_url or "")
         except PermanentUploadError as e:
@@ -168,8 +157,7 @@ class PresignedUploader:
         )
         return response.headers["ETag"]
 
-    @staticmethod
-    def _validate_part_response(response: httpx.Response) -> None:
+    def _validate_part_response(self, response: httpx.Response) -> None:
         if not response.headers.get("ETag"):
             # ETag 없이는 complete를 조립할 수 없다. 파트 재전송으로 회복 가능.
             raise RetryableUploadError("No ETag in UploadPart response")

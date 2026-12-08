@@ -1,16 +1,10 @@
-from typing import Iterable, Set
+from collections.abc import Iterable
 
 
 class JobContainer:
-    """
-    배치 하나의 파일별 완료 여부.
-    - marker_container   : 아직 완료 안 된 작업 마커
-    - complete_container : 완료된 작업 마커
-    """
-
     def __init__(self) -> None:
-        self.marker_container: Set[str] = set()
-        self.complete_container: Set[str] = set()
+        self.marker_container: set[str] = set()
+        self.complete_container: set[str] = set()
 
     # -------- 마커 추가 --------
     def add_marker(self, marker: str) -> None:

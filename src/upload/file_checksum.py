@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from awscrt import checksums
@@ -21,7 +22,11 @@ class FileChecksums:
 
 
 def compute_checksums(
-    path: str, size: int, part_size: int | None, chunk_size: int = 1024 * 1024
+    path: str,
+    size: int,
+    part_size: int | None,
+    chunk_size: int = 1024 * 1024,
+    on_chunk: Callable[[bytes], None] | None = None,
 ) -> FileChecksums:
     # 전체 CRC는 조각 CRC를 합치지 않고 같은 읽기에서 이어서 계산한다.
     sha256 = hashlib.sha256()
@@ -41,6 +46,8 @@ def compute_checksums(
                 break
             read_total += len(chunk)
             sha256.update(chunk)
+            if on_chunk is not None:
+                on_chunk(chunk)
             if part_size is None:
                 continue
             full_crc = checksums.crc64nvme(chunk, full_crc)

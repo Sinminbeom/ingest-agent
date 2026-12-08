@@ -13,10 +13,11 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 _src_packages = [
     "api",
     "app",
-    "aws",
+    "clinical",
     "config",
     "domain",
     "exceptions",
+    "http_contract",
     "job",
     "job_container",
     "meta",

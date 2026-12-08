@@ -217,3 +217,19 @@ marimo/_lsp/
 __marimo__/
 
 .idea/
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# agent 실행 상태(서명 URL·status token 포함)
+state/

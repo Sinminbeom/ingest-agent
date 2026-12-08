@@ -1,0 +1,140 @@
+name: deploy-prd
+
+# 태그(v*) push 시 Windows 러너에서 PyInstaller 빌드 -> Inno Setup 인스톨러 생성
+# -> prd S3(oncx-prd-common-assets-bucket/ingest-agent/)에 인스톨러 + latest.json 업로드.
+# 고객사 머신 updater가 prd CloudFront(OAC)로 latest.json을 polling한다.
+on:
+  push:
+    tags:
+      - "v*"
+
+# 같은 채널(latest.json·latest.exe)에 겹쳐 올리면 늦게 끝난 옛 빌드가 덮어쓴다. 차례대로 돌린다.
+concurrency:
+  group: deploy-prd
+  cancel-in-progress: false
+
+# OIDC(id-token) + notes 전용 GitHub Release 생성(contents)
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+    # prd 역할은 이 환경의 OIDC 토큰만 믿는다. 태그 커밋에서 워크플로를 고쳐 main 확인 단계를 빼도 환경 보호 규칙을 거쳐야 한다.
+    environment: prd
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      WINSW_URL: https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW-x64.exe
+      AWS_REGION: ap-northeast-2
+      S3_PREFIX: ingest-agent
+      PRD_BUCKET: oncx-prd-common-assets-bucket
+      # deploy/terraform/envs/prd가 만드는 ingest-agent 전용 OIDC 배포 역할
+      PRD_ROLE: arn:aws:iam::142644586660:role/oncx-prd-common-appupdate-role-ingestagent
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # prd는 release PR로 main에 들어간 커밋만 배포한다. 다른 브랜치에 붙인 태그로 고객사에 배포되지 않게 막는다.
+      - name: Verify tag points to a commit on main
+        run: |
+          git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "태그($env:GITHUB_REF_NAME)가 main에 머지된 커밋을 가리키지 않습니다."
+            exit 1
+          }
+
+      # 버전 단일 출처는 pyproject.toml. 태그(vX.Y.Z)와 일치하지 않으면 배포를 막는다.
+      - name: Verify tag matches pyproject version
+        run: |
+          $tag = $env:GITHUB_REF_NAME -replace '^v', ''
+          $m = Select-String -Path pyproject.toml -Pattern '^\s*version\s*=\s*"([^"]+)"' |
+            Select-Object -First 1
+          $proj = $m.Matches[0].Groups[1].Value
+          if ($tag -ne $proj) {
+            Write-Error "태그($env:GITHUB_REF_NAME -> $tag)와 pyproject.toml version($proj)이 일치하지 않습니다."
+            exit 1
+          }
+          Write-Host "버전 일치 확인: $proj"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies (incl. build group)
+        # CI가 검사한 잠금 파일 그대로 빌드한다. pyproject와 어긋나면 빌드를 멈춘다.
+        run: uv sync --locked --group build
+
+      - name: Build server (PyInstaller onedir)
+        run: uv run pyinstaller deploy/ingest-agent.spec
+
+      # 체크섬 계산(awscrt)은 네이티브 확장이라 번들에서 빠지면 업로드가 기동 시점에 실패한다.
+      - name: Verify awscrt native extension is bundled
+        run: |
+          $found = Get-ChildItem dist/ingest-agent -Recurse -Filter "_awscrt*.pyd"
+          if (-not $found) { throw "awscrt native extension (_awscrt*.pyd) missing from bundle" }
+          $found | ForEach-Object { Write-Host $_.FullName }
+
+      - name: Build updater (PyInstaller onefile)
+        run: |
+          uv run pyinstaller --distpath dist/_updater deploy/updater.spec
+          Copy-Item dist/_updater/updater.exe dist/ingest-agent/updater.exe
+
+      - name: Bundle WinSW + service config
+        run: |
+          Invoke-WebRequest $env:WINSW_URL -OutFile dist/ingest-agent/ingest-agent-service.exe
+          Copy-Item deploy/winsw/ingest-agent-service.xml dist/ingest-agent/ingest-agent-service.xml
+
+      - name: Build installer (Inno Setup)
+        run: |
+          choco install innosetup -y --no-progress
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$env:GITHUB_REF_NAME" deploy/installer.iss
+          # TODO: 인증서 확보 후 signtool 로 setup.exe 서명 단계 추가
+
+      - name: Prepare S3 artifacts (installer + latest.json)
+        run: |
+          $exe = Get-ChildItem deploy/Output/*.exe | Select-Object -First 1
+          $sha = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLower()
+          $stage = "deploy/dist-s3"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item $exe.FullName "$stage/"
+          $meta = [ordered]@{
+            version = $env:GITHUB_REF_NAME
+            file    = $exe.Name
+            sha256  = $sha
+          }
+          ($meta | ConvertTo-Json) | Out-File "$stage/latest.json" -Encoding utf8 -NoNewline
+          Get-Content "$stage/latest.json"
+
+      - name: Configure AWS credentials (prd)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.PRD_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # updater는 latest.json을 보고 인스톨러를 받으므로 인스톨러를 먼저 올리고 latest.json을 마지막에 올린다.
+      - name: Upload to prd S3
+        run: |
+          $exe = Get-ChildItem deploy/dist-s3/*.exe | Select-Object -First 1
+          aws s3 cp $exe.FullName "s3://$env:PRD_BUCKET/$env:S3_PREFIX/$($exe.Name)" --no-progress
+          # 고정 경로(latest.*)는 CloudFront가 예전 사본을 내주지 않도록 캐시하지 말라고 표시한다.
+          aws s3 cp $exe.FullName "s3://$env:PRD_BUCKET/$env:S3_PREFIX/latest.exe" `
+            --content-disposition "attachment; filename=`"$($exe.Name)`"" `
+            --cache-control "no-cache" `
+            --no-progress
+          aws s3 cp deploy/dist-s3/latest.json "s3://$env:PRD_BUCKET/$env:S3_PREFIX/latest.json" `
+            --cache-control "no-cache" `
+            --no-progress
+
+      # 변경 이력용 GitHub Release (notes 전용 — 인스톨러는 S3에만 둔다)
+      - name: Create GitHub release (notes only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            --title $env:GITHUB_REF_NAME `
+            --generate-notes
